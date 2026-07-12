@@ -1,0 +1,567 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -1024,
+        -80
+      ],
+      "id": "80eb0566-2a89-4a31-91b6-7f876370c4aa",
+      "name": "When chat message received",
+      "webhookId": "30dd94fe-b52f-4e99-8137-8e584d48d732"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "3acd6f07-4f72-439d-baf6-1e9fb215b3e5",
+              "leftValue": "={{ $json.chatInput }}",
+              "rightValue": "Send Defect Report",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -880,
+        -80
+      ],
+      "id": "3c2d8b6d-869b-4e94-8a86-6af11206be61",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "jsCode": "const fs = require('fs');\nconst path = '/home/node/.n8n-files/defect-files/Defect_Tracking_200_Set1.xlsx';\nreturn [{\n  exists: fs.existsSync(path)\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -688,
+        -192
+      ],
+      "id": "d7d7d3ce-a990-4b0e-98aa-367692c0a980",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "0743a925-a84b-45ce-b214-24cf896e2070",
+              "leftValue": "={{ $json.exists }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -496,
+        -192
+      ],
+      "id": "68f33c20-4250-4678-a96f-848841b6d629",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [\n  {\n    json: {\n      message: \"File not found\"\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -688,
+        16
+      ],
+      "id": "d6007498-ede5-45cd-ae51-20617ba47c5a",
+      "name": "Code in JavaScript1"
+    },
+    {
+      "parameters": {
+        "fileSelector": "/home/node/.n8n-files/defect-files/Defect_Tracking_200_Set1.xlsx",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        -304,
+        -208
+      ],
+      "id": "236556c7-d0af-4eba-8446-9cbef5ecd339",
+      "name": "Read/Write Files from Disk"
+    },
+    {
+      "parameters": {
+        "operation": "xls",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        -112,
+        -208
+      ],
+      "id": "4ff4e1c6-0b4f-4f85-b9cf-ca376025351c",
+      "name": "Extract from File"
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "value": "HL65cR3OtyPvM8h2",
+          "mode": "list",
+          "cachedResultName": "Defect_Data_Table",
+          "cachedResultUrl": "/projects/FhylAeIssZY7QqUk/datatables/HL65cR3OtyPvM8h2"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Date": "={{ $json.Date }}",
+            "Shift": "={{ $json.Shift }}",
+            "Machine": "={{ $json.Machine }}",
+            "Product": "={{ $json.Product }}",
+            "DefectType": "={{ $json.DefectType }}",
+            "QuantityProduced": "={{ $json.QuantityProduced }}",
+            "DefectCount": "={{ $json.DefectCount }}",
+            "Operator": "={{ $json.Operator }}",
+            "ProductionLine": "={{ $json.ProductionLine }}",
+            "DowntimeMinutes": "={{ $json.DowntimeMinutes }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Shift",
+              "displayName": "Shift",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Machine",
+              "displayName": "Machine",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Product",
+              "displayName": "Product",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "DefectType",
+              "displayName": "DefectType",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "QuantityProduced",
+              "displayName": "QuantityProduced",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "DefectCount",
+              "displayName": "DefectCount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Operator",
+              "displayName": "Operator",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "ProductionLine",
+              "displayName": "ProductionLine",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "DowntimeMinutes",
+              "displayName": "DowntimeMinutes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        16,
+        -48
+      ],
+      "id": "701c7489-34f3-47ad-a701-12b0e8409818",
+      "name": "Insert row"
+    },
+    {
+      "parameters": {
+        "operation": "deleteRows",
+        "dataTableId": {
+          "__rl": true,
+          "value": "HL65cR3OtyPvM8h2",
+          "mode": "list",
+          "cachedResultName": "Defect_Data_Table",
+          "cachedResultUrl": "/projects/FhylAeIssZY7QqUk/datatables/HL65cR3OtyPvM8h2"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "Machine",
+              "condition": "isNotEmpty"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        16,
+        -320
+      ],
+      "id": "c4bb2cf9-4390-4968-a53f-9a6b1161f38e",
+      "name": "Delete row(s)"
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows = $input.all();\n\nlet totalProduction = 0;\nlet totalDefects = 0;\n\nconst machineDefects = {};\nconst defectTypes = {};\nconst shiftDefects = {};\n\nfor (const item of rows) {\n  const r = item.json;\n\n  // Convert to numbers\n  const produced = Number(r.QuantityProduced);\n  const defects = Number(r.DefectCount);\n\n  totalProduction += produced;\n  totalDefects += defects;\n\n  machineDefects[r.Machine] = (machineDefects[r.Machine] || 0) + defects;\n  defectTypes[r.DefectType] = (defectTypes[r.DefectType] || 0) + defects;\n  shiftDefects[r.Shift] = (shiftDefects[r.Shift] || 0) + defects;\n}\n\nconst overallDefectPercentage = ((totalDefects / totalProduction) * 100).toFixed(2);\nconst worstMachine = Object.entries(machineDefects).sort((a,b) => b[1] - a[1])[0];\nconst topDefect = Object.entries(defectTypes).sort((a,b) => b[1] - a[1])[0];\nconst worstShift = Object.entries(shiftDefects).sort((a,b) => b[1] - a[1])[0];\n\nreturn [{\n  json: {\n    TotalProduction: totalProduction,\n    TotalDefects: totalDefects,\n    OverallDefectPercentage: overallDefectPercentage,\n    WorstMachine: worstMachine[0],\n    WorstMachineDefects: worstMachine[1],\n    TopDefect: topDefect[0],\n    TopDefectCount: topDefect[1],\n    WorstShift: worstShift[0],\n    WorstShiftDefects: worstShift[1]\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        160,
+        -48
+      ],
+      "id": "36cffe41-9ee1-4ca4-b799-d89bc4235491",
+      "name": "Code in JavaScript2"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-5.4-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-5.4-MINI"
+        },
+        "responses": {
+          "values": [
+            {
+              "content": "=You are an AI manufacturing quality analyst for a steel manufacturing plant.\nAnalyze the provided production KPI summary and generate a professional HTML management report suitable for email delivery.\n\nIMPORTANT REQUIREMENTS:\n1. Output ONLY valid HTML. Do NOT use markdown.\n2. Do NOT use code fences.\n3. Use clean professional email formatting with inline CSS styles.\n4. Color indicators: Green (NORMAL), Orange (WARNING), Red (CRITICAL).\nSeverity: <1% = NORMAL, 1-2% = WARNING, >2% = CRITICAL.\n\nData Reference:\nTotal Production: {{ $json.TotalProduction }}\nTotal Defects: {{ $json.TotalDefects }}\nOverall Defect %: {{ $json.OverallDefectPercentage }}\nWorst Machine: {{ $json.WorstMachine }} ({{ $json.WorstMachineDefects }} defects)\nTop Defect: {{ $json.TopDefect }}\nWorst Shift: {{ $json.WorstShift }}"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.1,
+      "position": [
+        304,
+        -48
+      ],
+      "id": "22692156-cb9c-4af7-b527-1cd6b55d5a06",
+      "name": "Message a model",
+      "credentials": {
+        "openAiApi": {
+          "id": "ypzG3CsWuMS3juWU",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "kiranpavankp@gmail.com",
+        "subject": "=Defect Report for Today ({{ $now.format('yyyy-MM-dd') }})",
+        "message": "={{ $json.output[0].content[0].text }} (Or map dynamically based on your OpenAI output field)",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        592,
+        -48
+      ],
+      "id": "760e2918-a9cf-4c42-b9dc-75ebcbbcb650",
+      "name": "Send a message",
+      "webhookId": "69c8d2cc-8df5-477a-b1e7-b19243ebc3f3",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "DLdbwSzXS4Nrjdom",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-5.4-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-5.4-MINI"
+        },
+        "responses": {
+          "values": [
+            {
+              "content": "=You are an AI manufacturing quality monitoring assistant.\nGenerate a short operational alert message suitable for Telegram delivery under 120 words.\nHighlight overall defect status, worst machine, most common defect, and problematic shift.\nMention severity level (NORMAL, WARNING, CRITICAL) based on the same rules.\nDo not generate HTML or markdown tables.\n\nData Reference :\nTotal Production: {{ $json.TotalProduction }}\nTotal Defects: {{ $json.TotalDefects }}\nDefect %: {{ $json.OverallDefectPercentage }}\nWorst Machine: {{ $json.WorstMachine }}\nTop Defect: {{ $json.TopDefect }}\nWorst Shift: {{ $json.WorstShift }}"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.1,
+      "position": [
+        304,
+        80
+      ],
+      "id": "593d7ffa-6546-47bc-918a-093c9b9252dc",
+      "name": "Message a model1",
+      "credentials": {
+        "openAiApi": {
+          "id": "ypzG3CsWuMS3juWU",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "return [\n  {\n    json: {\n      text: $input.first().json.output[0].content[0].text\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        592,
+        80
+      ],
+      "id": "9c24b8a7-122e-4210-9027-1731386381a1",
+      "name": "Code in JavaScript3"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Read/Write Files from Disk",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read/Write Files from Disk": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "Insert row",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Delete row(s)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Insert row": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript2": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Message a model1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model1": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "08f2cf80-d26e-4447-8050-0d0108eb8c37",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "b76f4030da6db0e4fea5cba40b66c6213fa5d9274359adf326c00854c285c5ac"
+  },
+  "id": "zn1n8VvpQwBhwOR3",
+  "tags": []
+}
